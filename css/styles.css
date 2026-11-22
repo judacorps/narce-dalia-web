@@ -97,14 +97,19 @@ section[id]:not(.wheel-scroll){scroll-margin-top:var(--bar)}
   box-shadow:0 0 0 5px rgba(9,38,25,.9), 0 0 0 6px rgba(202,167,108,.45), 0 30px 80px rgba(0,0,0,.55), inset 0 -18px 40px rgba(120,88,40,.22), inset 0 10px 30px rgba(255,255,255,.35)}
 .hub::before{content:"";position:absolute;z-index:2;inset:12px;border-radius:50%;border:1px solid rgba(126,95,40,.38);pointer-events:none}
 .hub::after{content:"";position:absolute;z-index:2;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--hx, 64%) var(--hy, 40%), rgba(255,255,255,.45), rgba(255,255,255,0) 42%)}
-.roseta{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.roseta .r{fill:url(#g-roseta);stroke:rgba(126,95,40,.32);stroke-width:1;vector-effect:non-scaling-stroke}
+.roseta{position:absolute;inset:0;width:100%;height:100%;opacity:.9;will-change:transform}
+.roseta .r{fill:url(#g-dalia);stroke:rgba(140,100,58,.38);stroke-width:1;vector-effect:non-scaling-stroke}
+.roseta .rc{fill:url(#g-dalia-c)}
+.roseta .rv{fill:none;stroke:rgba(150,104,62,.3);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.roseta .rb{fill:none;stroke:rgba(255,252,246,.7);stroke-width:1.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .roseta .semilla{fill:url(#g-semilla);stroke:rgba(110,83,38,.5);stroke-width:1;vector-effect:non-scaling-stroke}
-.hub-logo{position:absolute;z-index:3;left:calc(var(--R) + var(--lx));top:calc(var(--R) + var(--ly));width:var(--lw);transform:translate(-50%, -50%);text-align:center}
+.hub-logo{position:absolute;z-index:3;left:calc(var(--R) + var(--lx));top:calc(var(--R) + var(--ly));width:var(--lw);transform:translate(-50%, -50%);text-align:center;display:flex;flex-direction:column;align-items:center}
 .hub-logo::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:150%;height:170%;transform:translate(-50%, -50%);border-radius:50%;background:radial-gradient(closest-side, rgba(250,243,228,.97) 40%, rgba(250,243,228,.75) 68%, rgba(250,243,228,0))}
 .hub-logo img{width:100%;height:auto}
 .hub-tag{margin-top:.75em;font:italic 400 clamp(.95rem, .8rem + .4vw, 1.2rem)/1.2 var(--serif);color:#5E4519;white-space:nowrap}
 .hub-tag::before,.hub-tag::after{content:"";display:inline-block;width:1.6em;height:1px;margin:0 .6em;vertical-align:middle;background:rgba(126,95,40,.55)}
+/* Qué es y dónde está, visible desde la primera pantalla */
+.hub-h1{flex:none;margin-top:.9em;font:600 clamp(.62rem, .55rem + .22vw, .78rem)/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--oro-texto);white-space:nowrap}
 
 /* Corola: pétalos dorados que rodean el centro y giran con la ruleta */
 .corola{position:absolute;z-index:19;left:calc(var(--cx) - var(--S));top:calc(var(--cy) - var(--S));width:calc(var(--S) * 2);height:calc(var(--S) * 2);overflow:visible;pointer-events:none;filter:drop-shadow(0 0 9px rgba(2,13,7,.75))}
@@ -116,7 +121,8 @@ section[id]:not(.wheel-scroll){scroll-margin-top:var(--bar)}
 .flor{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
 .flor .f1{fill:url(#g-flor);stroke:rgba(202,167,108,.5);stroke-width:1;vector-effect:non-scaling-stroke}
 .flor .f2{fill:url(#g-flor-2);stroke:rgba(202,167,108,.62);stroke-width:1;vector-effect:non-scaling-stroke}
-.flor .fv{fill:none;stroke:rgba(202,167,108,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.flor .fv{fill:none;stroke:rgba(202,167,108,.3);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flor .fd{fill:rgba(2,13,7,.2);stroke:none}   /* mitad de la hoja en sombra: se ve doblada en la vena central */
 .flor .fb{fill:url(#g-brillo);stroke:none}
 .flor .fs{fill:url(#g-sombra);stroke:none}
 
@@ -385,6 +391,12 @@ section[id]:not(.wheel-scroll){scroll-margin-top:var(--bar)}
 .stage.is-mob .hub-tag{font-size:clamp(.78rem, 3.4vw, .9rem);margin-top:.35em}
 .stage.is-mob .hub-tag::before,.stage.is-mob .hub-tag::after{display:none}
 .stage.hub-small .hub-tag{display:none}
+/* En celular va arriba del logo: ahí el círculo es más ancho. El tamaño sigue al radio de la flor (--R) */
+.stage.is-mob .hub-h1{order:-1;margin:0 0 .75em;font-size:clamp(.5rem, calc(var(--R) * .07), .7rem);letter-spacing:.16em;line-height:1.5}
+/* En celular la flor gira en poco más de una pantalla de scroll (antes eran dos y media) */
+@media (max-width: 759px), (max-aspect-ratio: 20/19){
+  .wheel-scroll{--step:30vh;--step:30svh}
+}
 .stage.is-mob .hub{--hx:50%;--hy:70%}
 .stage.is-mob .wa-mini{display:grid;place-items:center;position:absolute;z-index:40;top:max(14px, env(safe-area-inset-top, 0px));right:max(14px, env(safe-area-inset-right, 0px));width:50px;height:50px;border-radius:50%;background:var(--dorado);color:var(--profundo);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .wa-mini svg,.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}

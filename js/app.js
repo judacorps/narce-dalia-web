@@ -76,21 +76,58 @@
     const c = CURVA;
     return `M${p(c[0])} C${p(c[1])} ${p(c[2])} ${p(c[3])} C${p(c[4])} ${p(c[5])} ${p(c[6])} C${p(c[7])} ${p(c[8])} ${p(c[9])} C${p(c[10])} ${p(c[11])} ${p(c[12])}Z`;
   }
-  const venaD = (r1, L) => `M${(r1 + L * 0.06).toFixed(1)},0 L${(r1 + L * 0.93).toFixed(1)},0`;
+  /* ---------- Hoja de dalia: ovalada con punta, orilla con dientes que miran a la punta y venas laterales ----------
+     Devuelve la hoja entera, la mitad de abajo (para sombrear el doblez de la vena central) y las venas. */
+  function hojaD(r1, L, W, n) {
+    const f = (v) => v.toFixed(1);
+    const prof = (s) => (W / 2) * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.75)), 0.85);   // medio ancho en s (0 base, 1 punta)
+    const P = ([s, h], lado) => `${f(r1 + s * L)},${f(lado * h)}`;
+    const d = W * 0.03;                         // hondura de los dientes
+    const s0 = 0.12, s1 = 0.94, paso = (s1 - s0) / n;
+    const orilla = [[0.04, prof(0.04)], [0.08, prof(0.08)], [s0, prof(s0)]].map((p) => ({ p }));
+    for (let k = 0; k < n; k++) {
+      const a = s0 + k * paso, sc = a + paso * 0.45, st = a + paso * 0.8, b = a + paso;
+      orilla.push({ c: [sc, prof(sc) + d * 0.55], p: [st, prof(st) + d] }, { p: [b, prof(b) * 0.985] });
+    }
+    orilla.push({ p: [0.975, prof(0.975)] }, { p: [1, 0] });
+    let arriba = `M${f(r1)},0`;
+    orilla.forEach((g) => { arriba += g.c ? ` Q${P(g.c, -1)} ${P(g.p, -1)}` : ` L${P(g.p, -1)}`; });
+    let abajo = '';                             // la misma orilla reflejada, de la punta a la base
+    for (let i = orilla.length - 1; i >= 0; i--) {
+      const ini = i > 0 ? orilla[i - 1].p : [0, 0];
+      abajo += orilla[i].c ? ` Q${P(orilla[i].c, 1)} ${P(ini, 1)}` : ` L${P(ini, 1)}`;
+    }
+    let venas = `M${P([0.03, 0], 1)} L${P([0.93, 0], 1)}`;
+    for (let j = 0; j < 6; j++) {
+      const s = 0.16 + j * 0.12, e = Math.min(0.95, s + 0.13);
+      for (const lado of [-1, 1]) venas += ` M${P([s, 0], 1)} Q${P([s + 0.05, prof(s + 0.05) * 0.42], lado)} ${P([e, prof(e) * 0.8], lado)}`;
+    }
+    return { entera: `${arriba}${abajo}Z`, mitad: `M${f(r1)},0 L${f(r1 + L)},0${abajo}Z`, venas };
+  }
 
-  /* ---------- Roseta del centro: anillos de pétalos pequeños, los de adentro encima ---------- */
+  /* ---------- Centro: una dalia vista desde arriba ----------
+     Los pétalos van en espiral con el ángulo áureo, como en la flor real; se achican y se juntan
+     hacia el centro y se pintan de afuera hacia adentro, para que los de en medio queden encima. */
   function buildRoseta() {
     if (!roseta) return;
-    const rings = [
-      { r: 16, L: 15, w: 5, n: 9 }, { r: 26, L: 17, w: 6, n: 13 }, { r: 38, L: 19, w: 7, n: 17 },
-      { r: 51, L: 21, w: 8, n: 21 }, { r: 65, L: 22, w: 9, n: 25 }, { r: 79, L: 20, w: 9.5, n: 29 },
-    ];
+    const TOTAL = 170, RMAX = 93, AUREO = 137.508;
+    const DENSO = 0.66;                         // > 0.5: más pétalos juntos en el centro
+    const f = (v) => v.toFixed(1);
+    // Pétalo con punta que apunta hacia afuera desde (0,0): angosto en la base, ancho a la mitad
+    const petalo = (L, w) => `M0,0 C${f(L * 0.1)},${f(-w * 0.9)} ${f(L * 0.5)},${f(-w * 1.05)} ${f(L * 0.78)},${f(-w * 0.62)} C${f(L * 0.9)},${f(-w * 0.42)} ${f(L * 0.97)},${f(-w * 0.16)} ${f(L)},0 C${f(L * 0.97)},${f(w * 0.16)} ${f(L * 0.9)},${f(w * 0.42)} ${f(L * 0.78)},${f(w * 0.62)} C${f(L * 0.5)},${f(w * 1.05)} ${f(L * 0.1)},${f(w * 0.9)} 0,0Z`;
+    // Brillo en una orilla: el pétalo se ve curvo, como una cuchara
+    const brillo = (L, w) => `M${f(L * 0.14)},${f(-w * 0.5)} C${f(L * 0.4)},${f(-w * 0.92)} ${f(L * 0.64)},${f(-w * 0.82)} ${f(L * 0.86)},${f(-w * 0.4)}`;
     let html = '';
-    rings.slice().reverse().forEach((g, j) => {
-      const d = petalD(g.r - 4, g.L, g.w * 2);
-      for (let i = 0; i < g.n; i++) html += `<path class="r" d="${d}" transform="rotate(${((i + (j % 2 ? 0.5 : 0)) * 360 / g.n).toFixed(2)})"/>`;
-    });
-    html += '<circle class="semilla" r="13"/>';
+    for (let i = TOTAL - 1; i >= 0; i--) {
+      const r = RMAX * Math.pow((i + 0.6) / TOTAL, DENSO);
+      const t = r / RMAX;                       // 0 en el centro, 1 en la orilla
+      const L = 5 + 22 * t;                     // largo: chicos en el botón, largos en la orilla
+      const w = 2.9 + 4.9 * t;                  // medio ancho
+      const metido = L * (0.55 - 0.15 * t);     // la base se mete bajo el pétalo de adentro
+      const cls = t < 0.3 ? 'r rc' : 'r';       // el botón, más claro y rosado
+      html += `<g transform="rotate(${f((i * AUREO) % 360)}) translate(${f(r - metido)} 0)"><path class="${cls}" d="${petalo(L, w)}"/>${L > 9 ? `<path class="rb" d="${brillo(L, w)}"/>` : ''}</g>`;
+    }
+    html += '<circle class="semilla" r="2.6"/>';
     roseta.innerHTML = html;
   }
 
@@ -98,12 +135,10 @@
   function buildFlor() {
     if (!florG) return;
     const { R, rin, bl, bh } = geo;
-    const back = petalD(rin * 0.92, bl * 0.7, bh * 0.6);
+    const back = hojaD(rin * 0.92, bl * 0.7, bh * 0.6, 11);
     const backS = petalD(rin * 0.92, bl * 0.74, bh * 0.76);
-    const backV = venaD(rin * 0.92, bl * 0.7);
-    const mid = petalD(R * 0.86, bl * 0.4, bh * 0.3);
+    const mid = hojaD(R * 0.86, bl * 0.4, bh * 0.3, 8);
     const midS = petalD(R * 0.86, bl * 0.43, bh * 0.4);
-    const midV = venaD(R * 0.86, bl * 0.4);
     const rotT = (a) => `rotate(${a.toFixed(2)})`;
     const backA = [];
     for (let k = -4; k <= 4; k++) backA.push(base + dir * (k + 0.5) * step);
@@ -112,9 +147,10 @@
     // Primero todas las sombras de una capa y luego sus pétalos, para que se apilen como en una flor
     let html = '';
     backA.forEach((a) => { html += `<path class="fs" d="${backS}" transform="${rotT(a)}"/>`; });
-    backA.forEach((a) => { html += `<g transform="${rotT(a)}"><path class="f1" d="${back}"/><path class="fb" d="${back}"/><path class="fv" d="${backV}"/></g>`; });
+    const hoja = (h, cls) => `<path class="${cls}" d="${h.entera}"/><path class="fd" d="${h.mitad}"/><path class="fb" d="${h.entera}"/><path class="fv" d="${h.venas}"/>`;
+    backA.forEach((a) => { html += `<g transform="${rotT(a)}">${hoja(back, 'f1')}</g>`; });
     midA.forEach((a) => { html += `<path class="fs" d="${midS}" transform="${rotT(a)}"/>`; });
-    midA.forEach((a) => { html += `<g transform="${rotT(a)}"><path class="f2" d="${mid}"/><path class="fb" d="${mid}"/><path class="fv" d="${midV}"/></g>`; });
+    midA.forEach((a) => { html += `<g transform="${rotT(a)}">${hoja(mid, 'f2')}</g>`; });
     florG.innerHTML = html;
   }
 

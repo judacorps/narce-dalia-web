@@ -79,8 +79,10 @@
     <linearGradient id="g-flor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06190F"/><stop offset=".35" stop-color="#14452F"/><stop offset=".78" stop-color="#2A6A4B"/><stop offset="1" stop-color="#1E563D"/></linearGradient>
     <linearGradient id="g-flor-2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A2619"/><stop offset=".6" stop-color="#2C6C4C"/><stop offset="1" stop-color="#3C7F5D"/></linearGradient>
     <linearGradient id="g-brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2" stop-opacity=".22"/><stop offset=".45" stop-color="#FFF6E2" stop-opacity="0"/></linearGradient>
-    <radialGradient id="g-roseta" cx=".2" cy=".5" r=".9"><stop offset="0" stop-color="#E9D7B0"/><stop offset="1" stop-color="#FBF3E3"/></radialGradient>
-    <radialGradient id="g-semilla" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#E8CF98"/><stop offset="1" stop-color="#9C7B43"/></radialGradient>
+    <!-- Pétalos de la dalia del centro (tono Café au Lait): sombra en la base, luz en la punta -->
+    <linearGradient id="g-dalia" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C79C74"/><stop offset=".38" stop-color="#E7C9AC"/><stop offset=".8" stop-color="#F7E8D9"/><stop offset="1" stop-color="#FCF5EC"/></linearGradient>
+    <linearGradient id="g-dalia-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDA47D"/><stop offset="1" stop-color="#F4E3D1"/></linearGradient>
+    <radialGradient id="g-semilla" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#E2BC98"/><stop offset="1" stop-color="#9E6E46"/></radialGradient>
     <!-- Sombra difusa de los pétalos decorativos, sin filtros (más ligera al girar) -->
     <radialGradient id="g-sombra" cx=".45" cy=".5" r=".55"><stop offset="0" stop-color="#020D07" stop-opacity=".6"/><stop offset=".62" stop-color="#020D07" stop-opacity=".38"/><stop offset="1" stop-color="#020D07" stop-opacity="0"/></radialGradient>
     <clipPath id="petalo" clipPathUnits="objectBoundingBox"><path d="M0,0.5 C0.12,0.27 0.34,0.03 0.66,0.02 C0.88,0.02 0.98,0.3 1,0.5 C0.98,0.7 0.88,0.98 0.66,0.98 C0.34,0.97 0.12,0.73 0,0.5Z"/></clipPath>
@@ -121,9 +123,9 @@
       <div class="hub">
         <svg class="roseta" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
         <div class="hub-logo">
-          <h1 class="sr-only">Narce Dalia, estética integral en Cuauhtémoc, Chihuahua</h1>
           <img src="img/logo/narce_dalia_vertical_claro.svg" alt="" width="240" height="170">
           <p class="hub-tag">Por dentro y por fuera.</p>
+          <h1 class="hub-h1"><span class="sr-only">Narce Dalia, </span>Estética integral<span class="sr-only"> en Cuauhtémoc, Chihuahua</span></h1>
         </div>
       </div>
 
@@ -131,7 +133,7 @@
         <a class="blade" href="#nutricion" data-id="nutricion" data-name="Nutrición" draggable="false">
           <span class="sombra" aria-hidden="true"><span></span></span>
           <span class="blade-shape"><span class="face">
-            <img src="img/nutri_apertura.jpg" alt="" draggable="false" style="object-position:58% 14%">
+            <img src="img/nutri_apertura.webp" alt="" draggable="false" style="object-position:58% 14%">
             <span class="shade"></span><span class="dim"></span>
             <span class="face-full"><span class="kicker">01 · Servicio</span><span class="face-name">Nutrición</span><span class="face-tag">No es comer menos, es comer mejor.</span><span class="face-cta">Conoce el servicio <svg aria-hidden="true"><use href="#i-flecha"/></svg></span></span>
             <span class="face-mini" aria-hidden="true">Nutrición</span>
@@ -141,7 +143,7 @@
         <a class="blade" href="#faciales" data-id="faciales" data-name="Faciales" draggable="false">
           <span class="sombra" aria-hidden="true"><span></span></span>
           <span class="blade-shape"><span class="face">
-            <img src="img/faci_apertura.jpg" alt="" draggable="false" style="object-position:50% 12%">
+            <img src="img/faci_apertura.webp" alt="" draggable="false" style="object-position:50% 12%">
             <span class="shade"></span><span class="dim"></span>
             <span class="face-full"><span class="kicker">02 · Servicio</span><span class="face-name">Faciales</span><span class="face-tag">Tu mejor piel, sin filtros.</span><span class="face-cta">Conoce el servicio <svg aria-hidden="true"><use href="#i-flecha"/></svg></span></span>
             <span class="face-mini" aria-hidden="true">Faciales</span>
@@ -151,7 +153,7 @@
         <a class="blade" href="#corporales" data-id="corporales" data-name="Corporales" draggable="false">
           <span class="sombra" aria-hidden="true"><span></span></span>
           <span class="blade-shape"><span class="face">
-            <img src="img/corp_apertura.jpg" alt="" draggable="false" style="object-position:50% 14%">
+            <img src="img/corp_apertura.webp" alt="" draggable="false" style="object-position:50% 14%">
             <span class="shade"></span><span class="dim"></span>
             <span class="face-full"><span class="kicker">03 · Servicio</span><span class="face-name">Corporales</span><span class="face-tag">Moldea tu figura sin cirugía.</span><span class="face-cta">Conoce el servicio <svg aria-hidden="true"><use href="#i-flecha"/></svg></span></span>
             <span class="face-mini" aria-hidden="true">Corporales</span>
@@ -161,7 +163,7 @@
         <a class="blade" href="#depilacion" data-id="depilacion" data-name="Depilación láser" draggable="false">
           <span class="sombra" aria-hidden="true"><span></span></span>
           <span class="blade-shape"><span class="face">
-            <img src="img/depi_apertura.jpg" alt="" draggable="false" style="object-position:55% 12%">
+            <img src="img/depi_apertura.webp" alt="" draggable="false" style="object-position:55% 12%">
             <span class="shade"></span><span class="dim"></span>
             <span class="face-full"><span class="kicker">04 · Servicio</span><span class="face-name">Depilación láser</span><span class="face-tag">Adiós rastrillo.</span><span class="face-cta">Conoce el servicio <svg aria-hidden="true"><use href="#i-flecha"/></svg></span></span>
             <span class="face-mini" aria-hidden="true">Depilación</span>
@@ -171,7 +173,7 @@
         <a class="blade" href="#bienestar" data-id="bienestar" data-name="Bienestar" draggable="false">
           <span class="sombra" aria-hidden="true"><span></span></span>
           <span class="blade-shape"><span class="face">
-            <img src="img/bien_apertura.jpg" alt="" draggable="false" style="object-position:50% 14%">
+            <img src="img/bien_apertura.webp" alt="" draggable="false" style="object-position:50% 14%">
             <span class="shade"></span><span class="dim"></span>
             <span class="face-full"><span class="kicker">05 · Servicio</span><span class="face-name">Bienestar</span><span class="face-tag">Tu bienestar también es emocional.</span><span class="face-cta">Conoce el servicio <svg aria-hidden="true"><use href="#i-flecha"/></svg></span></span>
             <span class="face-mini" aria-hidden="true">Bienestar</span>
@@ -207,7 +209,7 @@
   <!-- Bienvenida -->
   <section class="sec hola" id="hola" tabindex="-1">
     <div class="wrap hola-grid">
-      <figure class="arch hola-foto"><img src="img/bienvenida.jpg" alt="Narce Dalia sonriendo con una taza de té en su consultorio" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch hola-foto"><img src="img/bienvenida.webp" alt="Narce Dalia sonriendo con una taza de té en su consultorio" loading="lazy" width="1024" height="1536"></figure>
       <div class="hola-texto">
         <p class="kicker">Bienvenida</p>
         <h2>Hola, soy Narce.</h2>
@@ -312,7 +314,7 @@
 
 <article class="view svc" id="s-nutricion" data-service="nutricion" data-title="Nutrición · Narce Dalia" hidden aria-labelledby="t-nutricion">
   <header class="svc-hero">
-    <figure class="svc-hero-img"><img src="img/nutri_apertura.jpg" alt="Narce Dalia en consulta de nutrición con una paciente" style="object-position:58% 14%"></figure>
+    <figure class="svc-hero-img"><img src="img/nutri_apertura.webp" alt="Narce Dalia en consulta de nutrición con una paciente" style="object-position:58% 14%"></figure>
     <div class="svc-hero-text">
       <a class="back" href="#servicios"><svg aria-hidden="true"><use href="#i-atras"/></svg>Todos los servicios</a>
       <p class="kicker">01 · Nutrición</p>
@@ -325,7 +327,7 @@
   <section class="sec svc-intro">
     <div class="wrap intro-grid">
       <div><h2>Un plan hecho para ti.</h2><p class="lead">Nada de dietas genéricas. Revisamos tus hábitos, tus gustos y tu rutina para armar un plan que de verdad puedas seguir, con seguimiento en cada consulta.</p></div>
-      <figure class="arch"><img src="img/gpt_nutricion.jpg" alt="Plato con verduras, quinoa y garbanzos junto a una libreta y una cinta métrica" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch"><img src="img/gpt_nutricion.webp" alt="Plato con verduras, quinoa y garbanzos junto a una libreta y una cinta métrica" loading="lazy" width="1024" height="1536"></figure>
     </div>
   </section>
   <section class="svc-list">
@@ -340,7 +342,7 @@
   </section>
   <section class="sec svc-extra">
     <div class="wrap extra-grid">
-      <figure class="extra-foto"><img src="img/nutri_control.jpg" alt="Narce Dalia tomando la presión arterial a una paciente" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="extra-foto"><img src="img/nutri_control.webp" alt="Narce Dalia tomando la presión arterial a una paciente" loading="lazy" width="1024" height="1536"></figure>
       <div class="extra-panel">
         <p class="kicker">Así es tu consulta</p>
         <h2>Paso a paso, a tu ritmo.</h2>
@@ -360,7 +362,7 @@
 
 <article class="view svc" id="s-faciales" data-service="faciales" data-title="Faciales · Narce Dalia" hidden aria-labelledby="t-faciales">
   <header class="svc-hero">
-    <figure class="svc-hero-img"><img src="img/faci_apertura.jpg" alt="Narce Dalia aplicando radiofrecuencia facial a una clienta" style="object-position:50% 12%"></figure>
+    <figure class="svc-hero-img"><img src="img/faci_apertura.webp" alt="Narce Dalia aplicando radiofrecuencia facial a una clienta" style="object-position:50% 12%"></figure>
     <div class="svc-hero-text">
       <a class="back" href="#servicios"><svg aria-hidden="true"><use href="#i-atras"/></svg>Todos los servicios</a>
       <p class="kicker">02 · Faciales</p>
@@ -373,7 +375,7 @@
   <section class="sec svc-intro">
     <div class="wrap intro-grid">
       <div><h2>Cada piel tiene su cuidado.</h2><p class="lead">Empezamos por conocer tu piel. Con una valoración vemos qué necesita hoy y elegimos el tratamiento correcto, con productos y aparatología profesional.</p></div>
-      <figure class="arch"><img src="img/gpt_faciales.jpg" alt="Sérum con gotero, crema y hojas de eucalipto sobre piedra" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch"><img src="img/gpt_faciales.webp" alt="Sérum con gotero, crema y hojas de eucalipto sobre piedra" loading="lazy" width="1024" height="1536"></figure>
     </div>
   </section>
   <section class="svc-list">
@@ -390,7 +392,7 @@
   </section>
   <section class="sec svc-extra">
     <div class="wrap extra-grid">
-      <figure class="extra-foto"><img src="img/faci_valoracion.jpg" alt="Narce Dalia revisando la piel de una clienta con una lámpara de aumento" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="extra-foto"><img src="img/faci_valoracion.webp" alt="Narce Dalia revisando la piel de una clienta con una lámpara de aumento" loading="lazy" width="1024" height="1536"></figure>
       <div class="extra-panel">
         <p class="kicker">Pregunta también por</p>
         <h2>Más para tu piel.</h2>
@@ -405,7 +407,7 @@
 
 <article class="view svc" id="s-corporales" data-service="corporales" data-title="Corporales · Narce Dalia" hidden aria-labelledby="t-corporales">
   <header class="svc-hero">
-    <figure class="svc-hero-img"><img src="img/corp_apertura.jpg" alt="Narce Dalia aplicando un tratamiento corporal en el abdomen de una clienta" style="object-position:50% 14%"></figure>
+    <figure class="svc-hero-img"><img src="img/corp_apertura.webp" alt="Narce Dalia aplicando un tratamiento corporal en el abdomen de una clienta" style="object-position:50% 14%"></figure>
     <div class="svc-hero-text">
       <a class="back" href="#servicios"><svg aria-hidden="true"><use href="#i-atras"/></svg>Todos los servicios</a>
       <p class="kicker">03 · Corporales</p>
@@ -418,7 +420,7 @@
   <section class="sec svc-intro">
     <div class="wrap intro-grid">
       <div><h2>Tu cuerpo, a tu ritmo.</h2><p class="lead">Tratamientos no invasivos para trabajar grasa localizada, flacidez y celulitis. Elegimos la combinación ideal para tu zona y tu objetivo.</p></div>
-      <figure class="arch"><img src="img/gpt_corporales.jpg" alt="Cama de tratamiento con toallas, aceite y cepillo corporal" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch"><img src="img/gpt_corporales.webp" alt="Cama de tratamiento con toallas, aceite y cepillo corporal" loading="lazy" width="1024" height="1536"></figure>
     </div>
   </section>
   <section class="svc-list">
@@ -434,7 +436,7 @@
   </section>
   <section class="sec svc-extra">
     <div class="wrap extra-grid duo">
-      <div class="extra-fotos"><img src="img/corp_lipolaser.jpg" alt="Narce Dalia colocando placas de lipoláser en el abdomen de una clienta" loading="lazy" width="1024" height="1536"><img src="img/corp_vacum.jpg" alt="Narce Dalia realizando vacumterapia" loading="lazy" width="1024" height="1536"></div>
+      <div class="extra-fotos"><img src="img/corp_lipolaser.webp" alt="Narce Dalia colocando placas de lipoláser en el abdomen de una clienta" loading="lazy" width="1024" height="1536"><img src="img/corp_vacum.webp" alt="Narce Dalia realizando vacumterapia" loading="lazy" width="1024" height="1536"></div>
       <div class="extra-panel">
         <p class="kicker">Mejor juntos</p>
         <h2>Corporales + nutrición.</h2>
@@ -449,7 +451,7 @@
 
 <article class="view svc" id="s-depilacion" data-service="depilacion" data-title="Depilación láser · Narce Dalia" hidden aria-labelledby="t-depilacion">
   <header class="svc-hero">
-    <figure class="svc-hero-img"><img src="img/depi_apertura.jpg" alt="Narce Dalia con lentes de protección durante una sesión de depilación láser" style="object-position:55% 12%"></figure>
+    <figure class="svc-hero-img"><img src="img/depi_apertura.webp" alt="Narce Dalia con lentes de protección durante una sesión de depilación láser" style="object-position:55% 12%"></figure>
     <div class="svc-hero-text">
       <a class="back" href="#servicios"><svg aria-hidden="true"><use href="#i-atras"/></svg>Todos los servicios</a>
       <p class="kicker">04 · Depilación láser</p>
@@ -462,7 +464,7 @@
   <section class="sec svc-intro">
     <div class="wrap intro-grid">
       <div><h2>Piel suave, todo el año.</h2><p class="lead">El láser debilita el vello desde la raíz, sesión tras sesión. Menos rastrillo, menos irritación y más tiempo para ti.</p><p>Trabajamos con tecnología SHR.</p></div>
-      <figure class="arch"><img src="img/gpt_depilacion.jpg" alt="Piernas con la piel suave sobre un sillón claro" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch"><img src="img/gpt_depilacion.webp" alt="Piernas con la piel suave sobre un sillón claro" loading="lazy" width="1024" height="1536"></figure>
     </div>
   </section>
   <section class="svc-list">
@@ -474,7 +476,7 @@
   </section>
   <section class="sec svc-extra">
     <div class="wrap extra-grid">
-      <figure class="extra-foto"><img src="img/depi_narce.jpg" alt="Narce Dalia aplicando depilación láser en la pierna de una clienta" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="extra-foto"><img src="img/depi_narce.webp" alt="Narce Dalia aplicando depilación láser en la pierna de una clienta" loading="lazy" width="1024" height="1536"></figure>
       <div class="extra-panel">
         <p class="kicker">Antes de tu sesión</p>
         <h2>Prepárate así.</h2>
@@ -494,7 +496,7 @@
 
 <article class="view svc" id="s-bienestar" data-service="bienestar" data-title="Bienestar · Narce Dalia" hidden aria-labelledby="t-bienestar">
   <header class="svc-hero">
-    <figure class="svc-hero-img"><img src="img/bien_apertura.jpg" alt="Narce Dalia durante una sesión de reiki" style="object-position:50% 14%"></figure>
+    <figure class="svc-hero-img"><img src="img/bien_apertura.webp" alt="Narce Dalia durante una sesión de reiki" style="object-position:50% 14%"></figure>
     <div class="svc-hero-text">
       <a class="back" href="#servicios"><svg aria-hidden="true"><use href="#i-atras"/></svg>Todos los servicios</a>
       <p class="kicker">05 · Bienestar</p>
@@ -507,7 +509,7 @@
   <section class="sec svc-intro">
     <div class="wrap intro-grid">
       <div><h2>Una pausa para ti.</h2><p class="lead">Un espacio sereno para soltar el estrés y reconectar contigo. Porque sentirte bien también empieza por dentro.</p></div>
-      <figure class="arch"><img src="img/gpt_bienestar.jpg" alt="Cuenco tibetano, vela, té y cuarzo amatista" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="arch"><img src="img/gpt_bienestar.webp" alt="Cuenco tibetano, vela, té y cuarzo amatista" loading="lazy" width="1024" height="1536"></figure>
     </div>
   </section>
   <section class="svc-list">
@@ -521,7 +523,7 @@
   </section>
   <section class="sec svc-extra">
     <div class="wrap extra-grid">
-      <figure class="extra-foto"><img src="img/bien_biodesco.jpg" alt="Narce Dalia escuchando a una clienta en una sesión de biodescodificación" loading="lazy" width="1024" height="1536"></figure>
+      <figure class="extra-foto"><img src="img/bien_biodesco.webp" alt="Narce Dalia escuchando a una clienta en una sesión de biodescodificación" loading="lazy" width="1024" height="1536"></figure>
       <div class="extra-panel">
         <p class="kicker">Para recordar</p>
         <h2>Sentirte bien también empieza por dentro.</h2>
