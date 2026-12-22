@@ -330,6 +330,50 @@ section[id]:not(.wheel-scroll){scroll-margin-top:var(--bar)}
 .chips-lg li{font:italic 400 1.2rem/1.2 var(--serif);padding:.6em 1.2em}
 .zonas .nota{margin-top:24px;max-width:56ch}
 
+/* Cotizador de depilación */
+.svc-hero .coti-ir{border-color:var(--dorado);color:var(--crema);margin-top:0}
+.svc-hero .coti-ir:hover{background:var(--dorado);color:var(--profundo)}
+.coti{padding-top:0}
+#cotizador.coti{scroll-margin-top:calc(var(--bar) + 28px)}
+.coti .sec-head{margin-bottom:24px}
+.coti h2:focus{outline:none}
+.coti-promo{padding:16px 0;margin-bottom:36px;border-block:1px solid var(--linea)}
+.coti-promo strong{color:var(--profundo);font-weight:600}
+.coti-grid{display:grid;grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);gap:clamp(32px, 5vw, 72px);align-items:start}
+.coti-zonas{display:grid;gap:32px}
+.coti-grupo{border:0;margin:0;padding:0;min-width:0}
+.coti-grupo legend{padding:0 0 8px;font:italic 400 1.5rem/1.2 var(--serif);color:var(--profundo)}
+.coti-zona{display:grid;grid-template-columns:24px minmax(0, 1fr) auto;gap:14px;align-items:center;min-height:60px;padding:9px 12px;border-top:1px solid var(--linea);cursor:pointer;transition:background-color .2s}
+.coti-zona:last-child{border-bottom:1px solid var(--linea)}
+.coti-zona:hover{background:rgba(239,230,216,.55)}
+.coti-zona:has(input:checked){background:var(--arena)}
+.coti-zona input{width:22px;height:22px;margin:0;accent-color:var(--verde-texto);cursor:pointer}
+.coti-nombre{font-weight:500;line-height:1.35;color:var(--profundo)}
+.coti-nombre small{display:block;font-size:.84rem;font-weight:400;color:var(--gris)}
+.coti-precio{font-weight:600;color:var(--profundo);font-variant-numeric:tabular-nums}
+.coti-total{position:sticky;top:calc(var(--bar) + 20px);scroll-margin-top:calc(var(--bar) + 16px);display:grid;gap:18px;padding:clamp(24px, 3vw, 36px);background:var(--profundo);color:var(--crema)}
+.coti-total h3{color:var(--crema);font-size:2rem}
+.coti-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.95rem}
+.coti-lista:empty{display:none}
+.coti-lista li{display:flex;justify-content:space-between;gap:16px}
+.coti-cuentas{margin:0;padding-top:16px;border-top:1px solid var(--linea);display:grid;gap:8px;font-variant-numeric:tabular-nums}
+.coti-cuentas > div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
+.coti-cuentas dd{margin:0;font-weight:600}
+.coti-inicial dd{font-size:1.9rem;line-height:1.2;color:var(--dorado)}
+.coti-inicial s{font-size:1rem;font-weight:400;color:var(--salvia)}
+.coti-ahorro{color:var(--dorado);font-weight:500}
+.coti-reset{justify-self:center;min-height:44px;padding:0 12px;border:0;background:none;color:var(--crema);font-size:.92rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.coti-nota{font-size:.84rem;line-height:1.55;color:var(--salvia)}
+.coti-barra{display:none}
+@media (max-width: 899px){
+  .coti-grid{grid-template-columns:minmax(0, 1fr)}
+  .coti-total{position:static}
+  /* Deja libre el botón flotante de WhatsApp (58px) */
+  .coti-barra{position:sticky;z-index:50;bottom:max(16px, env(safe-area-inset-bottom, 0px));display:flex;justify-content:space-between;align-items:center;gap:12px;width:calc(100% - 70px);min-height:58px;margin-top:20px;padding:0 20px;border:1px solid var(--dorado);border-radius:999px;background:var(--profundo);color:var(--crema);font-weight:600;font-size:.92rem;text-align:left;cursor:pointer;transition:opacity .25s, visibility .25s}
+  .coti-barra.fuera{opacity:0;visibility:hidden}
+  .coti-ver{color:var(--dorado);text-decoration:underline;text-underline-offset:4px}
+}
+
 .svc-extra{background:var(--arena)}
 .extra-grid{display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);gap:clamp(36px, 6vw, 96px);align-items:center}
 .extra-foto{margin:0}

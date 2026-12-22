@@ -21,7 +21,7 @@
 <link rel="icon" href="img/logo/narce_dalia_isotipo_color.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PlayfairDisplay-italic-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261122">
+<link rel="stylesheet" href="css/styles.css?v=20261221">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,7 @@
   "sameAs": ["https://www.facebook.com/esteticaintergalnarcedalia", "https://www.instagram.com/esteticaintegral_narcedalia/"]
 }
 </script>
-<script src="js/app.js?v=20261122" defer></script>
+<script src="js/app.js?v=20261221" defer></script>
 </head>
 <body>
 
@@ -459,6 +459,7 @@
       <p class="svc-tag">Adiós rastrillo.</p>
       <p class="svc-chips">Rostro · Axilas · Bikini · Piernas · Espalda · y más</p>
       <a class="btn btn-gold" data-wa="la depilación láser" href="https://wa.me/526251158036"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Agenda tu valoración</a>
+      <a class="btn coti-ir" href="#cotizador">Cotiza tus zonas</a>
     </div>
   </header>
   <section class="sec svc-intro">
@@ -472,6 +473,31 @@
       <div class="sec-head"><p class="kicker">Zonas</p><h2>¿Qué zona quieres liberar?</h2></div>
       <ul class="chips chips-lg"><li>Rostro</li><li>Bozo</li><li>Axilas</li><li>Brazos</li><li>Abdomen</li><li>Línea de bikini</li><li>Bikini completo</li><li>Glúteos</li><li>Medias piernas</li><li>Piernas completas</li><li>Espalda</li></ul>
       <p class="nota">¿Tu zona no está aquí? Pregúntanos. El número de sesiones depende de tu piel y tu vello; te lo decimos en tu valoración.</p>
+    </div>
+  </section>
+  <section class="sec coti" id="cotizador" aria-labelledby="t-cotizador">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Cotizador</p><h2 id="t-cotizador" tabindex="-1">Arma tu paquete.</h2><p>Marca tus zonas y ve cuánto pagas al empezar y en cada sesión.</p></div>
+      <p class="coti-promo"><strong>Elige 2 zonas o más y tu pago inicial baja a la mitad.</strong> Los 9 pagos siguientes no cambian.</p>
+      <div class="coti-grid">
+        <div class="coti-zonas"></div>
+        <div class="coti-total" id="coti-total">
+          <h3>Tu cotización</h3>
+          <p class="coti-vacio">Aún no eliges ninguna zona.</p>
+          <ul class="coti-lista"></ul>
+          <dl class="coti-cuentas">
+            <div class="coti-inicial"><dt>Pago inicial</dt><dd><s hidden></s> <span data-c="inicial">$0</span></dd></div>
+            <div><dt>Después, 9 pagos de</dt><dd data-c="sesion">$0</dd></div>
+            <div><dt>Total del tratamiento</dt><dd data-c="total">$0</dd></div>
+          </dl>
+          <p class="coti-ahorro" hidden></p>
+          <a class="btn btn-gold coti-wa" href="https://wa.me/526251158036" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Pregunta por WhatsApp</span></a>
+          <button type="button" class="coti-reset" hidden>Empezar de nuevo</button>
+          <p class="coti-nota">Precios en pesos mexicanos. Tu plan se confirma en la valoración.</p>
+        </div>
+      </div>
+      <p class="sr-only" role="status" data-c="aviso"></p>
+      <button type="button" class="coti-barra" hidden><span data-c="barra"></span><span class="coti-ver">Ver</span></button>
     </div>
   </section>
   <section class="sec svc-extra">

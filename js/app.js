@@ -555,6 +555,14 @@
       document.getElementById('contacto').scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
       return;
     }
+    if (h === 'cotizador' && coti) {
+      // Vive dentro de Depilación láser; el enlace directo abre esa página y baja hasta él
+      const yaEstaba = current === 'depilacion';
+      if (!yaEstaba) showService('depilacion', false);
+      coti.scrollIntoView({ behavior: !yaEstaba || reduce.matches ? 'instant' : 'smooth' });
+      document.getElementById('t-cotizador').focus({ preventScroll: true });
+      return;
+    }
     if (ids.includes(h)) showService(h, animate);
     else showHome(h, animate);
   }
@@ -591,6 +599,134 @@
         return a;
       }));
     }));
+  }
+
+  /* ---------- Cotizador de depilación (#cotizador) ----------
+     Para cambiar un precio: [nombre, pago inicial, cada uno de los 9 pagos siguientes, grupo].
+     Dos zonas del mismo grupo no se pueden elegir juntas (la completa ya incluye la media). */
+  const COTI_PAGOS = 9;
+  const COTI_DESCUENTO = 0.5;
+  const COTI_ZONAS = [
+    ['Rostro', [
+      ['Cara', 1800, 600, 'cara'],
+      ['Media cara', 900, 300, 'cara'],
+      ['Bigote', 550, 250],
+      ['Patillas', 550, 350],
+    ]],
+    ['Axilas y brazos', [
+      ['Axilas', 1850, 350],
+      ['Brazos completos', 1800, 600],
+      ['Dedos de las manos', 550, 250],
+    ]],
+    ['Piernas', [
+      ['Piernas completas', 1500, 800, 'piernas'],
+      ['Medias piernas', 750, 400, 'piernas'],
+      ['Dedos de los pies', 550, 250],
+    ]],
+    ['Espalda y glúteos', [
+      ['Espalda', 1500, 500],
+      ['Nuca', 800, 300],
+      ['Glúteos', 1500, 500],
+    ]],
+    ['Bikini', [
+      ['Área de bikini', 1800, 600, 'bikini'],
+      ['Media área de bikini', 900, 300, 'bikini'],
+      ['Extensión de bikini', 550, 250],
+    ]],
+  ];
+  const coti = document.getElementById('cotizador');
+  if (coti) {
+    const $ = (q) => coti.querySelector(q);
+    const pesos = (n) => `$${n.toLocaleString('en-US')}`;
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const items = [];
+    COTI_ZONAS.forEach(([titulo, zonas]) => {
+      const fs = el('fieldset', 'coti-grupo');
+      fs.append(el('legend', '', titulo));
+      zonas.forEach(([nombre, inicial, sesion, grupo]) => {
+        const label = el('label', 'coti-zona');
+        const input = el('input');
+        input.type = 'checkbox';
+        const texto = el('span', 'coti-nombre', nombre);
+        texto.append(el('small', '', `y ${COTI_PAGOS} pagos de ${pesos(sesion)}`));
+        label.append(input, texto, el('span', 'coti-precio', pesos(inicial)));
+        fs.append(label);
+        const item = { nombre, inicial, sesion, grupo, input };
+        items.push(item);
+        input.addEventListener('change', () => {
+          if (input.checked && grupo) items.forEach((o) => { if (o !== item && o.grupo === grupo) o.input.checked = false; });
+          pintar();
+        });
+      });
+      $('.coti-zonas').append(fs);
+    });
+
+    const barra = $('.coti-barra');
+    function pintar() {
+      const sel = items.filter((o) => o.input.checked);
+      const suma = (k) => sel.reduce((t, o) => t + o[k], 0);
+      const lleno = suma('inicial');
+      const promo = sel.length >= 2;
+      const inicial = promo ? lleno * (1 - COTI_DESCUENTO) : lleno;
+      const sesion = suma('sesion');
+      const total = inicial + sesion * COTI_PAGOS;
+      const n = `${sel.length} ${sel.length === 1 ? 'zona' : 'zonas'}`;
+
+      $('.coti-vacio').hidden = sel.length > 0;
+      $('.coti-reset').hidden = barra.hidden = sel.length === 0;
+      $('.coti-lista').replaceChildren(...sel.map((o) => {
+        const li = el('li', '', o.nombre);
+        li.append(el('span', '', pesos(o.inicial)));
+        return li;
+      }));
+      const antes = $('.coti-inicial s');
+      antes.hidden = !promo;
+      antes.textContent = pesos(lleno);
+      $('[data-c="inicial"]').textContent = pesos(inicial);
+      $('[data-c="sesion"]').textContent = pesos(sesion);
+      $('[data-c="total"]').textContent = pesos(total);
+      const ahorro = $('.coti-ahorro');
+      ahorro.hidden = sel.length === 0;
+      ahorro.textContent = promo
+        ? `Ahorras ${pesos(lleno - inicial)} en tu pago inicial.`
+        : 'Agrega otra zona y tu pago inicial baja a la mitad.';
+      $('[data-c="barra"]').textContent = `${n} · inicial ${pesos(inicial)}`;
+      $('[data-c="aviso"]').textContent = sel.length
+        ? `${n}. Pago inicial ${pesos(inicial)}, después ${COTI_PAGOS} pagos de ${pesos(sesion)}.`
+        : 'Sin zonas elegidas.';
+
+      const wa = $('.coti-wa');
+      wa.querySelector('span').textContent = sel.length ? 'Enviar mi cotización' : 'Pregunta por WhatsApp';
+      wa.href = waHref(sel.length ? [
+        'Hola Narce, hice mi cotización de depilación láser en tu página web:',
+        ...sel.map((o) => `- ${o.nombre}: inicial ${pesos(o.inicial)} y ${COTI_PAGOS} pagos de ${pesos(o.sesion)}`),
+        '',
+        promo ? `Pago inicial con 50% de descuento: ${pesos(inicial)} (antes ${pesos(lleno)})` : `Pago inicial: ${pesos(inicial)}`,
+        `Después: ${COTI_PAGOS} pagos de ${pesos(sesion)}`,
+        `Total del tratamiento: ${pesos(total)}`,
+        '',
+        '¿Qué horarios tienes para una valoración?',
+      ].join('\n') : 'Hola Narce, vi tu página web y me interesa la depilación láser. ¿Qué horarios tienes para una valoración?');
+    }
+    $('.coti-reset').addEventListener('click', () => {
+      items.forEach((o) => { o.input.checked = false; });
+      pintar();
+      items[0].input.focus({ preventScroll: true });
+      $('.coti-zonas').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+    barra.addEventListener('click', () => {
+      document.getElementById('coti-total').scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
+    });
+    // La barra del celular se quita cuando la cotización ya está a la vista
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([e]) => { barra.classList.toggle('fuera', e.isIntersecting); }, { threshold: .15 }).observe(document.getElementById('coti-total'));
+    }
+    pintar();
   }
 
   /* ---------- Copiar el número ---------- */
