@@ -360,7 +360,7 @@ section[id]:not(.wheel-scroll){scroll-margin-top:var(--bar)}
 .coti-cuentas > div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
 .coti-cuentas dd{margin:0;font-weight:600}
 .coti-inicial dd{font-size:1.9rem;line-height:1.2;color:var(--dorado)}
-.coti-inicial s{font-size:1rem;font-weight:400;color:var(--salvia)}
+.coti-cuentas s{font-size:1rem;font-weight:400;color:var(--salvia)}
 .coti-ahorro{color:var(--dorado);font-weight:500}
 .coti-reset{justify-self:center;min-height:44px;padding:0 12px;border:0;background:none;color:var(--crema);font-size:.92rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .coti-nota{font-size:.84rem;line-height:1.55;color:var(--salvia)}

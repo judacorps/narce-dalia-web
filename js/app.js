@@ -557,6 +557,7 @@
     }
     if (h === 'cotizador' && coti) {
       // Vive dentro de Depilación láser; el enlace directo abre esa página y baja hasta él
+      if (coti.hidden) { showService('depilacion', animate); return; }
       const yaEstaba = current === 'depilacion';
       if (!yaEstaba) showService('depilacion', false);
       coti.scrollIntoView({ behavior: !yaEstaba || reduce.matches ? 'instant' : 'smooth' });
@@ -602,38 +603,7 @@
   }
 
   /* ---------- Cotizador de depilación (#cotizador) ----------
-     Para cambiar un precio: [nombre, pago inicial, cada uno de los 9 pagos siguientes, grupo].
-     Dos zonas del mismo grupo no se pueden elegir juntas (la completa ya incluye la media). */
-  const COTI_PAGOS = 9;
-  const COTI_DESCUENTO = 0.5;
-  const COTI_ZONAS = [
-    ['Rostro', [
-      ['Cara', 1800, 600, 'cara'],
-      ['Media cara', 900, 300, 'cara'],
-      ['Bigote', 550, 250],
-      ['Patillas', 550, 350],
-    ]],
-    ['Axilas y brazos', [
-      ['Axilas', 1850, 350],
-      ['Brazos completos', 1800, 600],
-      ['Dedos de las manos', 550, 250],
-    ]],
-    ['Piernas', [
-      ['Piernas completas', 1500, 800, 'piernas'],
-      ['Medias piernas', 750, 400, 'piernas'],
-      ['Dedos de los pies', 550, 250],
-    ]],
-    ['Espalda y glúteos', [
-      ['Espalda', 1500, 500],
-      ['Nuca', 800, 300],
-      ['Glúteos', 1500, 500],
-    ]],
-    ['Bikini', [
-      ['Área de bikini', 1800, 600, 'bikini'],
-      ['Media área de bikini', 900, 300, 'bikini'],
-      ['Extensión de bikini', 550, 250],
-    ]],
-  ];
+     Los precios, descuentos y fotos se cambian en /admin/. Los de respaldo están en index.html (#datos-cotizador). */
   const coti = document.getElementById('cotizador');
   if (coti) {
     const $ = (q) => coti.querySelector(q);
@@ -644,37 +614,87 @@
       if (text) n.textContent = text;
       return n;
     };
-    const items = [];
-    COTI_ZONAS.forEach(([titulo, zonas]) => {
-      const fs = el('fieldset', 'coti-grupo');
-      fs.append(el('legend', '', titulo));
-      zonas.forEach(([nombre, inicial, sesion, grupo]) => {
-        const label = el('label', 'coti-zona');
-        const input = el('input');
-        input.type = 'checkbox';
-        const texto = el('span', 'coti-nombre', nombre);
-        texto.append(el('small', '', `y ${COTI_PAGOS} pagos de ${pesos(sesion)}`));
-        label.append(input, texto, el('span', 'coti-precio', pesos(inicial)));
-        fs.append(label);
-        const item = { nombre, inicial, sesion, grupo, input };
-        items.push(item);
-        input.addEventListener('change', () => {
-          if (input.checked && grupo) items.forEach((o) => { if (o !== item && o.grupo === grupo) o.input.checked = false; });
-          pintar();
-        });
-      });
-      $('.coti-zonas').append(fs);
-    });
-
+    const poner = (k, t) => { $(`[data-c="${k}"]`).textContent = t; };
     const barra = $('.coti-barra');
+    let items = [];
+    let pagos = 9;
+    let promos = [];
+
+    const cuantos = (n) => `${n} ${n === 1 ? 'pago' : 'pagos'}`;
+    const baja = (p) => (p.porcentaje === 50 ? 'baja a la mitad' : p.porcentaje === 100 ? 'es gratis' : `baja ${p.porcentaje}%`);
+    const incluye = (p, o) => !p.zonas || p.zonas.includes(o.id);
+    const suma = (l, k) => l.reduce((t, o) => t + o[k], 0);
+
+    function montar(d) {
+      const elegidas = new Set(items.filter((o) => o.input.checked).map((o) => o.id));
+      const visible = d.visible !== false;
+      coti.hidden = !visible;
+      document.querySelectorAll('.coti-ir').forEach((a) => { a.hidden = !visible; });
+      pagos = d.pagos;
+      promos = d.promos || (d.descuento && d.descuento.activa ? [d.descuento] : []);
+      items = [];
+      $('.coti-zonas').replaceChildren(...d.grupos.filter((g) => g.zonas.length).map((g) => {
+        const fs = el('fieldset', 'coti-grupo');
+        fs.append(el('legend', '', g.titulo));
+        g.zonas.forEach((z) => {
+          const label = el('label', 'coti-zona');
+          const input = el('input');
+          input.type = 'checkbox';
+          input.checked = elegidas.has(z.id);
+          const texto = el('span', 'coti-nombre', z.nombre);
+          if (z.sesion) texto.append(el('small', '', `y ${cuantos(pagos)} de ${pesos(z.sesion)}`));
+          label.append(input, texto, el('span', 'coti-precio', pesos(z.inicial)));
+          fs.append(label);
+          const item = { ...z, input };
+          items.push(item);
+          input.addEventListener('change', () => {
+            // Dos zonas del mismo grupo no van juntas: la completa ya incluye la media
+            if (input.checked && z.grupo) items.forEach((o) => { if (o !== item && o.grupo === z.grupo) o.input.checked = false; });
+            pintar();
+          });
+        });
+        return fs;
+      }));
+
+      // Anuncio del descuento vigente
+      const p = promos[0];
+      $('.coti-promo').hidden = !p;
+      if (p) {
+        const lista = p.zonas ? items.filter((o) => p.zonas.includes(o.id)).map((o) => o.nombre.toLowerCase()).join(', ') : '';
+        const que = p.alcance === 'todo' ? 'todo tu tratamiento' : 'tu pago inicial';
+        const cuando = p.minimo > 1 ? `Elige ${p.minimo} zonas o más y ${que} ${baja(p)}.` : `${que[0].toUpperCase()}${que.slice(1)} ${baja(p)}.`;
+        poner('promo', `${p.nombre ? `${p.nombre}: ` : ''}${p.nombre ? cuando[0].toLowerCase() + cuando.slice(1) : cuando}`);
+        const nota = [];
+        if (lista) nota.push(`Aplica en: ${lista}.`);
+        if (p.alcance !== 'todo') nota.push(pagos === 1 ? 'El pago siguiente no cambia.' : `Los ${pagos} pagos siguientes no cambian.`);
+        if (p.hasta) nota.push(`Hasta el ${new Date(`${p.hasta}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`);
+        poner('promo-nota', nota.join(' '));
+      }
+      pintar();
+    }
+
+    // Si hay varias promociones a la vez no se suman: gana la que más ahorra
+    function mejorPromo(sel) {
+      let mejor = { ini: 0, ses: 0, total: 0 };
+      promos.forEach((p) => {
+        const van = sel.filter((o) => incluye(p, o));
+        if (van.length < p.minimo) return;
+        const ini = Math.round(suma(van, 'inicial') * p.porcentaje / 100);
+        const ses = p.alcance === 'todo' ? Math.round(suma(van, 'sesion') * p.porcentaje / 100) : 0;
+        const total = ini + ses * pagos;
+        if (total > mejor.total) mejor = { p, ini, ses, total };
+      });
+      return mejor;
+    }
+
     function pintar() {
       const sel = items.filter((o) => o.input.checked);
-      const suma = (k) => sel.reduce((t, o) => t + o[k], 0);
-      const lleno = suma('inicial');
-      const promo = sel.length >= 2;
-      const inicial = promo ? lleno * (1 - COTI_DESCUENTO) : lleno;
-      const sesion = suma('sesion');
-      const total = inicial + sesion * COTI_PAGOS;
+      const lleno = suma(sel, 'inicial');
+      const sesLleno = suma(sel, 'sesion');
+      const m = mejorPromo(sel);
+      const inicial = lleno - m.ini;
+      const sesion = sesLleno - m.ses;
+      const total = inicial + sesion * pagos;
       const n = `${sel.length} ${sel.length === 1 ? 'zona' : 'zonas'}`;
 
       $('.coti-vacio').hidden = sel.length > 0;
@@ -685,29 +705,39 @@
         return li;
       }));
       const antes = $('.coti-inicial s');
-      antes.hidden = !promo;
+      antes.hidden = !m.ini;
       antes.textContent = pesos(lleno);
-      $('[data-c="inicial"]').textContent = pesos(inicial);
-      $('[data-c="sesion"]').textContent = pesos(sesion);
-      $('[data-c="total"]').textContent = pesos(total);
+      const antesSes = $('[data-c="sesion-antes"]');
+      antesSes.hidden = !m.ses;
+      antesSes.textContent = pesos(sesLleno);
+      poner('inicial', pesos(inicial));
+      poner('sesion-dt', `Después, ${cuantos(pagos)} de`);
+      poner('sesion', pesos(sesion));
+      poner('total', pesos(total));
+
       const ahorro = $('.coti-ahorro');
-      ahorro.hidden = sel.length === 0;
-      ahorro.textContent = promo
-        ? `Ahorras ${pesos(lleno - inicial)} en tu pago inicial.`
-        : 'Agrega otra zona y tu pago inicial baja a la mitad.';
-      $('[data-c="barra"]').textContent = `${n} · inicial ${pesos(inicial)}`;
-      $('[data-c="aviso"]').textContent = sel.length
-        ? `${n}. Pago inicial ${pesos(inicial)}, después ${COTI_PAGOS} pagos de ${pesos(sesion)}.`
-        : 'Sin zonas elegidas.';
+      let aviso = '';
+      if (m.total) aviso = `Ahorras ${pesos(m.total)} en ${m.ses ? 'tu tratamiento' : 'tu pago inicial'}.`;
+      else if (sel.length && promos[0]) {
+        const p = promos[0];
+        const faltan = p.minimo - sel.filter((o) => incluye(p, o)).length;
+        const quedan = items.filter((o) => incluye(p, o) && !o.input.checked).length;
+        if (faltan > 0 && quedan >= faltan) aviso = `Agrega ${faltan === 1 ? 'otra zona' : `${faltan} zonas más`}${p.zonas ? ' de la promoción' : ''} y ${p.alcance === 'todo' ? 'tu tratamiento' : 'tu pago inicial'} ${baja(p)}.`;
+      }
+      ahorro.hidden = !aviso;
+      ahorro.textContent = aviso;
+      poner('barra', `${n} · inicial ${pesos(inicial)}`);
+      poner('aviso', sel.length ? `${n}. Pago inicial ${pesos(inicial)}, después ${cuantos(pagos)} de ${pesos(sesion)}.` : 'Sin zonas elegidas.');
 
       const wa = $('.coti-wa');
       wa.querySelector('span').textContent = sel.length ? 'Enviar mi cotización' : 'Pregunta por WhatsApp';
+      const conPromo = m.total ? ` con ${m.p.porcentaje}% de descuento${m.p.nombre ? ` (${m.p.nombre})` : ''}` : '';
       wa.href = waHref(sel.length ? [
         'Hola Narce, hice mi cotización de depilación láser en tu página web:',
-        ...sel.map((o) => `- ${o.nombre}: inicial ${pesos(o.inicial)} y ${COTI_PAGOS} pagos de ${pesos(o.sesion)}`),
+        ...sel.map((o) => `- ${o.nombre}: inicial ${pesos(o.inicial)} y ${cuantos(pagos)} de ${pesos(o.sesion)}`),
         '',
-        promo ? `Pago inicial con 50% de descuento: ${pesos(inicial)} (antes ${pesos(lleno)})` : `Pago inicial: ${pesos(inicial)}`,
-        `Después: ${COTI_PAGOS} pagos de ${pesos(sesion)}`,
+        `Pago inicial${conPromo}: ${pesos(inicial)}${m.ini ? ` (antes ${pesos(lleno)})` : ''}`,
+        `Después: ${cuantos(pagos)} de ${pesos(sesion)}${m.ses ? ` (antes ${pesos(sesLleno)})` : ''}`,
         `Total del tratamiento: ${pesos(total)}`,
         '',
         '¿Qué horarios tienes para una valoración?',
@@ -726,7 +756,33 @@
     if (window.IntersectionObserver) {
       new IntersectionObserver(([e]) => { barra.classList.toggle('fuera', e.isIntersecting); }, { threshold: .15 }).observe(document.getElementById('coti-total'));
     }
-    pintar();
+
+    const base = document.getElementById('datos-cotizador');
+    montar(JSON.parse(base.textContent));
+
+    // Fotos y precios que no vienen ya puestos por el servidor: la copia de GitHub y la vista previa del panel
+    const fotos = [...document.querySelectorAll('img[src^="img/"], img[src^="/media/"]')].map((im) => ({ im, src: im.dataset.base || im.getAttribute('src'), alt: im.alt, pos: im.dataset.pos ?? im.style.objectPosition }));
+    const ponerFotos = (f, raiz = '') => fotos.forEach(({ im, src, alt, pos }) => {
+      const n = f[src] || {};
+      const url = n.url ? raiz + n.url : src;
+      if (im.getAttribute('src') !== url) im.src = url;
+      im.style.objectPosition = f[src] ? `${n.x}% ${n.y}%` : pos;
+      im.alt = alt && n.alt ? n.alt : alt;
+    });
+    if (location.hostname.endsWith('.github.io')) {
+      const raiz = 'https://esteticanarcedalia.com';
+      fetch(`${raiz}/api/contenido`).then((r) => r.json()).then((d) => {
+        if (d) { montar(d.cotizador); ponerFotos(d.fotos, raiz); }
+      }).catch(() => {});
+    }
+    if (window.parent !== window) {
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.tipo !== 'vista') return;
+        montar(e.data.cotizador);
+        ponerFotos(e.data.fotos);
+      });
+      window.parent.postMessage({ tipo: 'vista-lista' }, location.origin);
+    }
   }
 
   /* ---------- Copiar el número ---------- */

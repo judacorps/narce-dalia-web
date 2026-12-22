@@ -21,7 +21,7 @@
 <link rel="icon" href="img/logo/narce_dalia_isotipo_color.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PlayfairDisplay-italic-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261221">
+<link rel="stylesheet" href="css/styles.css?v=20261221b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,7 @@
   "sameAs": ["https://www.facebook.com/esteticaintergalnarcedalia", "https://www.instagram.com/esteticaintegral_narcedalia/"]
 }
 </script>
-<script src="js/app.js?v=20261221" defer></script>
+<script src="js/app.js?v=20261221b" defer></script>
 </head>
 <body>
 
@@ -475,10 +475,12 @@
       <p class="nota">¿Tu zona no está aquí? Pregúntanos. El número de sesiones depende de tu piel y tu vello; te lo decimos en tu valoración.</p>
     </div>
   </section>
+  <!-- Precios de respaldo. Los vigentes se cambian en /admin/ y el servidor los pone aquí. -->
+  <script type="application/json" id="datos-cotizador">{"visible":true,"pagos":9,"grupos":[{"titulo":"Rostro","zonas":[{"id":"cara","nombre":"Cara","inicial":1800,"sesion":600,"grupo":"cara"},{"id":"media-cara","nombre":"Media cara","inicial":900,"sesion":300,"grupo":"cara"},{"id":"bigote","nombre":"Bigote","inicial":550,"sesion":250},{"id":"patillas","nombre":"Patillas","inicial":550,"sesion":350}]},{"titulo":"Axilas y brazos","zonas":[{"id":"axilas","nombre":"Axilas","inicial":1850,"sesion":350},{"id":"brazos","nombre":"Brazos completos","inicial":1800,"sesion":600},{"id":"dedos-manos","nombre":"Dedos de las manos","inicial":550,"sesion":250}]},{"titulo":"Piernas","zonas":[{"id":"piernas","nombre":"Piernas completas","inicial":1500,"sesion":800,"grupo":"piernas"},{"id":"medias-piernas","nombre":"Medias piernas","inicial":750,"sesion":400,"grupo":"piernas"},{"id":"dedos-pies","nombre":"Dedos de los pies","inicial":550,"sesion":250}]},{"titulo":"Espalda y glúteos","zonas":[{"id":"espalda","nombre":"Espalda","inicial":1500,"sesion":500},{"id":"nuca","nombre":"Nuca","inicial":800,"sesion":300},{"id":"gluteos","nombre":"Glúteos","inicial":1500,"sesion":500}]},{"titulo":"Bikini","zonas":[{"id":"bikini","nombre":"Área de bikini","inicial":1800,"sesion":600,"grupo":"bikini"},{"id":"media-bikini","nombre":"Media área de bikini","inicial":900,"sesion":300,"grupo":"bikini"},{"id":"extension-bikini","nombre":"Extensión de bikini","inicial":550,"sesion":250}]}],"descuento":{"nombre":"","activa":true,"porcentaje":50,"minimo":2,"alcance":"inicial","zonas":null},"promociones":[]}</script>
   <section class="sec coti" id="cotizador" aria-labelledby="t-cotizador">
     <div class="wrap">
       <div class="sec-head"><p class="kicker">Cotizador</p><h2 id="t-cotizador" tabindex="-1">Arma tu paquete.</h2><p>Marca tus zonas y ve cuánto pagas al empezar y en cada sesión.</p></div>
-      <p class="coti-promo"><strong>Elige 2 zonas o más y tu pago inicial baja a la mitad.</strong> Los 9 pagos siguientes no cambian.</p>
+      <p class="coti-promo"><strong data-c="promo"></strong> <span data-c="promo-nota"></span></p>
       <div class="coti-grid">
         <div class="coti-zonas"></div>
         <div class="coti-total" id="coti-total">
@@ -487,7 +489,7 @@
           <ul class="coti-lista"></ul>
           <dl class="coti-cuentas">
             <div class="coti-inicial"><dt>Pago inicial</dt><dd><s hidden></s> <span data-c="inicial">$0</span></dd></div>
-            <div><dt>Después, 9 pagos de</dt><dd data-c="sesion">$0</dd></div>
+            <div><dt data-c="sesion-dt">Después</dt><dd><s data-c="sesion-antes" hidden></s> <span data-c="sesion">$0</span></dd></div>
             <div><dt>Total del tratamiento</dt><dd data-c="total">$0</dd></div>
           </dl>
           <p class="coti-ahorro" hidden></p>
